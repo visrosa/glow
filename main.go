@@ -315,7 +315,7 @@ func executeCLI(cmd *cobra.Command, src *source, w io.Writer) error {
 
 	// display
 	switch {
-	case pager || cmd.Flags().Changed("pager"):
+	case pager:
 		pagerCmd := os.Getenv("PAGER")
 		if pagerCmd == "" {
 			pagerCmd = "less -r"
@@ -332,7 +332,7 @@ func executeCLI(cmd *cobra.Command, src *source, w io.Writer) error {
 			return fmt.Errorf("unable to run command: %w", err)
 		}
 		return nil
-	case tui || cmd.Flags().Changed("tui"):
+	case tui:
 		path := ""
 		if !isURL(src.URL) {
 			path = src.URL
